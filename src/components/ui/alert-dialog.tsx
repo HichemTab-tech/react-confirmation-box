@@ -57,7 +57,7 @@ function AlertDialogContent({
             <AlertDialogPrimitive.Content
                 data-slot="alert-dialog-content"
                 className={cn(
-                    "rcb:fixed rcb:top-[50%] rcb:left-[50%] rcb:z-50 rcb:grid rcb:w-full rcb:max-w-[calc(100%-2rem)] rcb:translate-x-[-50%] rcb:translate-y-[-50%] rcb:gap-4 rcb:rounded-lg rcb:border rcb:bg-background rcb:p-6 rcb:shadow-lg rcb:duration-200 rcb:data-[state=open]:animate-in rcb:data-[state=closed]:animate-out rcb:data-[state=closed]:fade-out-0 rcb:data-[state=open]:fade-in-0 rcb:data-[state=closed]:zoom-out-95 rcb:data-[state=open]:zoom-in-95 rcb:sm:max-w-lg",
+                    "rcb:fixed rcb:top-[50%] rcb:left-[50%] rcb:z-50 rcb:grid rcb:box-border rcb:w-full rcb:max-w-[calc(100%-2rem)] rcb:translate-x-[-50%] rcb:translate-y-[-50%] rcb:gap-4 rcb:rounded-lg rcb:border rcb:border-border rcb:bg-background rcb:p-6 rcb:text-foreground rcb:shadow-lg rcb:duration-200 rcb:data-[state=open]:animate-in rcb:data-[state=closed]:animate-out rcb:data-[state=closed]:fade-out-0 rcb:data-[state=open]:fade-in-0 rcb:data-[state=closed]:zoom-out-95 rcb:data-[state=open]:zoom-in-95 rcb:sm:max-w-lg",
                     className
                 )}
                 {...props}
@@ -105,7 +105,7 @@ function AlertDialogTitle({
     return (
         <AlertDialogPrimitive.Title
             data-slot="alert-dialog-title"
-            className={cn("rcb:text-lg rcb:font-semibold", className)}
+            className={cn("rcb:m-0 rcb:text-lg rcb:font-semibold", className)}
             {...props}
         />
     )
@@ -118,7 +118,7 @@ function AlertDialogDescription({
     return (
         <AlertDialogPrimitive.Description
             data-slot="alert-dialog-description"
-            className={cn("rcb:text-sm rcb:text-muted-foreground", className)}
+            className={cn("rcb:m-0 rcb:text-sm rcb:text-muted-foreground", className)}
             {...props}
         />
     )

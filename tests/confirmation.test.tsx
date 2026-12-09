@@ -1,5 +1,6 @@
-import { describe, it, expect, afterEach } from 'vitest';
-import { render, screen, act, cleanup } from '@testing-library/react';
+import { describe, it, expect, afterEach, vi } from 'vitest';
+import { render, screen, act, cleanup, fireEvent, waitFor } from '@testing-library/react';
+import { useEffect } from 'react';
 import { ConfirmationProvider, promptConfirmation, type ConfirmationDialogProps, createConfirmation } from '../src';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '../src/components/ui/alert-dialog';
 
@@ -56,6 +57,57 @@ describe('ConfirmationProvider and promptConfirmation', () => {
 
         const result = await confirmationPromise;
         expect(result).toBe(false);
+    });
+
+    it('should resolve with false and call onCancel once when dismissed with Escape', async () => {
+        render(<ConfirmationProvider />);
+        const onCancel = vi.fn();
+        const onResult = vi.fn();
+        void promptConfirmation({onCancel}).then(onResult);
+
+        const dialog = await screen.findByRole('alertdialog');
+        fireEvent.keyDown(dialog, {key: 'Escape'});
+
+        await waitFor(() => expect(onResult).toHaveBeenCalledExactlyOnceWith(false));
+        expect(onCancel).toHaveBeenCalledTimes(1);
+    });
+
+    it('should honor confirmation when a custom dialog closes before confirming in the same click', async () => {
+        function CloseFirstDialog({open, onOpenChange, onConfirm}: ConfirmationDialogProps) {
+            return open ? (
+                <button onClick={() => {
+                    onOpenChange(false);
+                    onConfirm();
+                }}>Confirm and close</button>
+            ) : null;
+        }
+
+        render(<ConfirmationProvider Component={CloseFirstDialog} />);
+        const onCancel = vi.fn();
+        const confirmationPromise = promptConfirmation({onCancel});
+
+        fireEvent.click(await screen.findByRole('button', {name: 'Confirm and close'}));
+
+        await expect(confirmationPromise).resolves.toBe(true);
+        expect(onCancel).not.toHaveBeenCalled();
+    });
+
+    it('should open a custom dialog that reports its initial closed state', async () => {
+        function ReportingDialog({open, onOpenChange, onConfirm}: ConfirmationDialogProps) {
+            useEffect(() => {
+                if (!open) {
+                    onOpenChange(false);
+                }
+            }, [open, onOpenChange]);
+            return open ? <button onClick={onConfirm}>Confirm</button> : null;
+        }
+
+        render(<ConfirmationProvider Component={ReportingDialog} />);
+        const confirmationPromise = promptConfirmation();
+
+        fireEvent.click(await screen.findByRole('button', {name: 'Confirm'}));
+
+        await expect(confirmationPromise).resolves.toBe(true);
     });
 
     it('should render the dialog with custom props', async () => {
