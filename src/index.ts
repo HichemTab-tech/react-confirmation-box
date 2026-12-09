@@ -1,7 +1,7 @@
 import './index.css';
 export type {
     ConfirmationDialogProps,
-} from './components/ConfirmationDialogWrapper';
+} from './components/ConfirmationDialogWrapper.js';
 
 // noinspection JSUnusedGlobalSymbols
 export {
@@ -10,4 +10,4 @@ export {
     type ConfirmationProviderProps,
     promptConfirmation,
     createConfirmation
-} from './components/ConfirmationProvider';
+} from './components/ConfirmationProvider.js';

@@ -29,6 +29,7 @@
     "build": "vite build",
     "bump": "node scripts/bumper.js",
     "test": "vitest",
+    "test:types": "tsc -p tests/types/tsconfig.json && tsc -p tests/types/tsconfig.json --module NodeNext",
     "preview": "vite preview",
     "dev:demo": "vite --config demo/vite.config.demo.ts",
     "build:demo": "vite build --config demo/vite.config.demo.ts"
