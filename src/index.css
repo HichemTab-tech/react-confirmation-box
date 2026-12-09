@@ -1,117 +1,103 @@
-@import "tailwindcss" prefix(rcb);
+@layer rcb-theme, rcb-utilities;
+@import "tailwindcss/theme.css" layer(rcb-theme) prefix(rcb);
+@import "tailwindcss/utilities.css" layer(rcb-utilities) prefix(rcb);
 @plugin 'tailwindcss-animate';
 
-@theme {
-    --color-border: hsl(var(--border));
-    --color-input: hsl(var(--input));
-    --color-ring: hsl(var(--ring));
-    --color-background: hsl(var(--background));
-    --color-foreground: hsl(var(--foreground));
+@theme inline {
+    --color-border: hsl(var(--rcb-border));
+    --color-input: hsl(var(--rcb-input));
+    --color-ring: hsl(var(--rcb-ring));
+    --color-background: hsl(var(--rcb-background));
+    --color-foreground: hsl(var(--rcb-foreground));
 
-    --color-primary: hsl(var(--primary));
-    --color-primary-foreground: hsl(var(--primary-foreground));
+    --color-primary: hsl(var(--rcb-primary));
+    --color-primary-foreground: hsl(var(--rcb-primary-foreground));
 
-    --color-secondary: hsl(var(--secondary));
-    --color-secondary-foreground: hsl(var(--secondary-foreground));
+    --color-secondary: hsl(var(--rcb-secondary));
+    --color-secondary-foreground: hsl(var(--rcb-secondary-foreground));
 
-    --color-destructive: hsl(var(--destructive));
-    --color-destructive-foreground: hsl(var(--destructive-foreground));
+    --color-destructive: hsl(var(--rcb-destructive));
+    --color-destructive-foreground: hsl(var(--rcb-destructive-foreground));
+    --color-destructive-icon: hsl(var(--rcb-destructive-icon, var(--rcb-destructive)));
 
-    --color-muted: hsl(var(--muted));
-    --color-muted-foreground: hsl(var(--muted-foreground));
+    --color-muted: hsl(var(--rcb-muted));
+    --color-muted-foreground: hsl(var(--rcb-muted-foreground));
 
-    --color-accent: hsl(var(--accent));
-    --color-accent-foreground: hsl(var(--accent-foreground));
+    --color-accent: hsl(var(--rcb-accent));
+    --color-accent-foreground: hsl(var(--rcb-accent-foreground));
 
-    --color-popover: hsl(var(--popover));
-    --color-popover-foreground: hsl(var(--popover-foreground));
+    --color-popover: hsl(var(--rcb-popover));
+    --color-popover-foreground: hsl(var(--rcb-popover-foreground));
 
-    --color-card: hsl(var(--card));
-    --color-card-foreground: hsl(var(--card-foreground));
+    --color-card: hsl(var(--rcb-card));
+    --color-card-foreground: hsl(var(--rcb-card-foreground));
 
-    --radius-lg: var(--radius);
-    --radius-md: calc(var(--radius) - 2px);
-    --radius-sm: calc(var(--radius) - 4px);
+    --radius-lg: var(--rcb-radius);
+    --radius-md: calc(var(--rcb-radius) - 2px);
+    --radius-sm: calc(var(--rcb-radius) - 4px);
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
-@layer base {
-    *,
-    ::after,
-    ::before,
-    ::backdrop,
-    ::file-selector-button {
-        border-color: var(--color-gray-200, currentcolor);
-    }
-}
-
-@layer base {
+@layer rcb-theme {
     :root {
-        --background: 0 0% 100%;
-        --foreground: 222.2 84% 4.9%;
+        --rcb-background: 0 0% 100%;
+        --rcb-foreground: 222.2 84% 4.9%;
 
-        --card: 0 0% 100%;
-        --card-foreground: 222.2 84% 4.9%;
+        --rcb-card: 0 0% 100%;
+        --rcb-card-foreground: 222.2 84% 4.9%;
 
-        --popover: 0 0% 100%;
-        --popover-foreground: 222.2 84% 4.9%;
+        --rcb-popover: 0 0% 100%;
+        --rcb-popover-foreground: 222.2 84% 4.9%;
 
-        --primary: 222.2 47.4% 11.2%;
-        --primary-foreground: 210 40% 98%;
+        --rcb-primary: 222.2 47.4% 11.2%;
+        --rcb-primary-foreground: 210 40% 98%;
 
-        --secondary: 210 40% 96.1%;
-        --secondary-foreground: 222.2 47.4% 11.2%;
+        --rcb-secondary: 210 40% 96.1%;
+        --rcb-secondary-foreground: 222.2 47.4% 11.2%;
 
-        --muted: 210 40% 96.1%;
-        --muted-foreground: 215.4 16.3% 46.9%;
+        --rcb-muted: 210 40% 96.1%;
+        --rcb-muted-foreground: 215.4 16.3% 46.9%;
 
-        --accent: 210 40% 96.1%;
-        --accent-foreground: 222.2 47.4% 11.2%;
+        --rcb-accent: 210 40% 96.1%;
+        --rcb-accent-foreground: 222.2 47.4% 11.2%;
 
-        --destructive: 0 84.2% 60.2%;
-        --destructive-foreground: 210 40% 98%;
+        --rcb-destructive: 0 84.2% 60.2%;
+        --rcb-destructive-foreground: 210 40% 98%;
 
-        --border: 214.3 31.8% 91.4%;
-        --input: 214.3 31.8% 91.4%;
-        --ring: 222.2 84% 4.9%;
+        --rcb-border: 214.3 31.8% 91.4%;
+        --rcb-input: 214.3 31.8% 91.4%;
+        --rcb-ring: 222.2 84% 4.9%;
 
-        --radius: 0.5rem;
+        --rcb-radius: 0.5rem;
     }
 
     .dark {
-        --background: 222.2 84% 4.9%;
-        --foreground: 210 40% 98%;
+        --rcb-background: 222.2 84% 4.9%;
+        --rcb-foreground: 210 40% 98%;
 
-        --card: 222.2 84% 4.9%;
-        --card-foreground: 210 40% 98%;
+        --rcb-card: 222.2 84% 4.9%;
+        --rcb-card-foreground: 210 40% 98%;
 
-        --popover: 222.2 84% 4.9%;
-        --popover-foreground: 210 40% 98%;
+        --rcb-popover: 222.2 84% 4.9%;
+        --rcb-popover-foreground: 210 40% 98%;
 
-        --primary: 210 40% 98%;
-        --primary-foreground: 222.2 47.4% 11.2%;
+        --rcb-primary: 210 40% 98%;
+        --rcb-primary-foreground: 222.2 47.4% 11.2%;
 
-        --secondary: 217.2 32.6% 17.5%;
-        --secondary-foreground: 210 40% 98%;
+        --rcb-secondary: 217.2 32.6% 17.5%;
+        --rcb-secondary-foreground: 210 40% 98%;
 
-        --muted: 217.2 32.6% 17.5%;
-        --muted-foreground: 215 20.2% 65.1%;
+        --rcb-muted: 217.2 32.6% 17.5%;
+        --rcb-muted-foreground: 215 20.2% 65.1%;
 
-        --accent: 217.2 32.6% 17.5%;
-        --accent-foreground: 210 40% 98%;
+        --rcb-accent: 217.2 32.6% 17.5%;
+        --rcb-accent-foreground: 210 40% 98%;
 
-        --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 210 40% 98%;
+        --rcb-destructive: 0 62.8% 30.6%;
+        --rcb-destructive-foreground: 210 40% 98%;
+        --rcb-destructive-icon: 0 90% 71%;
 
-        --border: 217.2 32.6% 17.5%;
-        --input: 217.2 32.6% 17.5%;
-        --ring: 212.7 26.8% 83.9%;
+        --rcb-border: 217.2 32.6% 17.5%;
+        --rcb-input: 217.2 32.6% 17.5%;
+        --rcb-ring: 212.7 26.8% 83.9%;
     }
 }

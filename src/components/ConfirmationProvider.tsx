@@ -1,4 +1,4 @@
-import React, {memo, useCallback, useEffect, useState, useSyncExternalStore} from "react";
+import React, {memo, useCallback, useEffect, useRef, useState, useSyncExternalStore} from "react";
 import ConfirmationDialogWrapper, {
     type ConfirmationDialogWrapperProps
 } from "./ConfirmationDialogWrapper";
@@ -101,18 +101,23 @@ const ConfirmationProvider = memo(({Component, name}: ConfirmationProviderProps)
 
 const ConfirmationDialog = memo(({id, Component, name}: {id: string, name: string} & Pick<ConfirmationDialogWrapperProps, 'Component'>) => {
     const [open, setOpen] = useState(false);
+    const settled = useRef(false);
 
     useEffect(() => {
         setOpen(true);
     }, [setOpen]);
 
     const handle = useCallback((ok: boolean, then?: () => void) => {
+        if (settled.current) {
+            return;
+        }
+        settled.current = true;
         confirmationRegistry.get(name)?.get(id)?.resolve?.(ok);
-        then?.();
         setOpen(false);
         setTimeout(() => {
             removeConfirmationId(id, name);
         }, 800);
+        then?.();
     }, [setOpen, name, id]);
 
     const {onConfirm, onCancel, ...props} = confirmationRegistry.get(name)?.get(id)?.props??{};
@@ -121,7 +126,12 @@ const ConfirmationDialog = memo(({id, Component, name}: {id: string, name: strin
         <ConfirmationDialogWrapper
             {...props}
             open={open}
-            onOpenChange={setOpen}
+            onOpenChange={(nextOpen) => {
+                if (open && !nextOpen && !settled.current) {
+                    // A custom dialog may close before calling onConfirm in the same event.
+                    queueMicrotask(() => handle(false, onCancel));
+                }
+            }}
             Component={Component}
             onConfirm={() => handle(true, onConfirm)}
             onCancel={() => handle(false, onCancel)}

@@ -40,13 +40,13 @@ export interface ConfirmationDialogProps {
 function DefaultConfirmationDialog(props: ConfirmationDialogProps) {
     return (
         <AlertDialog open={props.open} onOpenChange={props.onOpenChange}>
-            <AlertDialogContent className="rcb:sm:max-w-md rcb:bg-white">
+            <AlertDialogContent className="rcb:sm:max-w-md">
                 <AlertDialogHeader>
                     <div className="rcb:flex rcb:items-center rcb:gap-3">
                         {props.warning ? (
                             <div
-                                className="rcb:flex rcb:h-10 rcb:w-10 rcb:items-center rcb:justify-center rcb:rounded-full rcb:bg-destructive/10">
-                                <AlertTriangle className="rcb:h-5 rcb:w-5 rcb:text-destructive"/>
+                                className="rcb:flex rcb:h-10 rcb:w-10 rcb:items-center rcb:justify-center rcb:rounded-full rcb:bg-destructive-icon/10">
+                                <AlertTriangle className="rcb:h-5 rcb:w-5 rcb:text-destructive-icon"/>
                             </div>
                         ) : (
                             <div
