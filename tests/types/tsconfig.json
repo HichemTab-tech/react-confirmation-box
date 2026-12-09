@@ -1,0 +1,10 @@
+{
+    "compilerOptions": {
+        "module": "Node16",
+        "noEmit": true,
+        "strict": true,
+        "target": "ES2022",
+        "types": []
+    },
+    "files": ["consumer.ts"]
+}

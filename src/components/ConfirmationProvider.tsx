@@ -1,7 +1,7 @@
 import React, {memo, useCallback, useEffect, useRef, useState, useSyncExternalStore} from "react";
 import ConfirmationDialogWrapper, {
     type ConfirmationDialogWrapperProps
-} from "./ConfirmationDialogWrapper";
+} from "./ConfirmationDialogWrapper.js";
 
 export type ConfirmationProps = Omit<
     ConfirmationDialogWrapperProps,
